@@ -1,4 +1,5 @@
 /sitemap.xml /sitemap-index.xml 301
+/is-your-site-legal/* /audit/:splat 301!
 
 # Tool subdomain redirects (audit is now on Netlify audit-cc3po-2026, contract/video still on bolt)
 contract.cc3po.com/* https://cc3po-ai-contract-an-o9vh.bolt.host/:splat 301!
