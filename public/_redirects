@@ -1,7 +1,5 @@
 /sitemap.xml /sitemap-index.xml 301
 /is-your-site-legal/* /audit/:splat 301!
-
-# Subdomain redirect rules (contract/video/shield/fortress/citadel/offers/pricing/
-# login/support/podcast) were removed 2026-12-05: each of those subdomains has its
-# own DNS record pointing at its own host, so those requests never reach this site,
-# and hostname-style rules are Netlify-only syntax that Pages does not honor.
+/probe-a/* /audit/ 301
+/probe-b/:id /audit/ 301
+/probe-c /audit/ 301!
