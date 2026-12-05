@@ -1,5 +1,10 @@
 /sitemap.xml /sitemap-index.xml 301
-/is-your-site-legal/* /audit/:splat 301!
-/probe-a/* /audit/ 301
-/probe-b/:id /audit/ 301
-/probe-c /audit/ 301!
+/is-your-site-legal/* /audit/:splat 301
+
+# Notes for the Cloudflare Pages host (2026-12-05):
+# - The force flag ("301!") is Netlify-only syntax; Pages silently ignores rules
+#   that carry it, so rules here use plain status codes.
+# - Subdomain redirect rules (contract/video/shield/fortress/citadel/offers/
+#   pricing/login/support/podcast) were removed: each of those subdomains has
+#   its own DNS record pointing at its own host, so those requests never reach
+#   this site, and hostname-style rules are Netlify-only syntax in any case.
