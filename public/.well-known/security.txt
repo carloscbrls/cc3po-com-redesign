@@ -1,0 +1,4 @@
+Contact: mailto:info@cc3po.com
+Expires: 2027-12-05T08:00:00-08:00
+Preferred-Languages: en, es
+Canonical: https://cc3po.com/.well-known/security.txt

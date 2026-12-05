@@ -46,6 +46,26 @@ const doors = [
   },
 ];
 
+/* Door slot 05 is RESERVED in this architecture (desk fence, R212):
+   the doors system is data-driven and takes a fifth entry the day the
+   desk opens it. Until then it renders nothing — no copy, no teaser,
+   no placeholder. The old /partners/ page is a different, older offer
+   and is deliberately NOT linked as that door. */
+
+/* Every room in the Village (ecosystem gap G-01): each one is a real
+   path from this door, not just the four headline doors above. */
+const rooms = [
+  { name: 'Radio', href: 'https://radio.cc3po.com', desc: 'The station, on air now' },
+  { name: 'Music', href: 'https://music.cc3po.com', desc: 'The catalog + the Advent Circuit' },
+  { name: 'Podcast', href: 'https://podcast.cc3po.com', desc: 'The CC3PO Podcast + Insights episodes' },
+  { name: 'Academy', href: 'https://academy.cc3po.com', desc: "The Lab's free classes" },
+  { name: 'Insights', href: 'https://insights.cc3po.com', desc: 'The research desk, newspaper-style' },
+  { name: 'Stories', href: 'https://stories.cc3po.com', desc: 'Story pages from the Valley' },
+  { name: 'Docs', href: 'https://docs.cc3po.com', desc: 'The Village guide library' },
+  { name: 'Central Valley Locals', href: 'https://centralvalleylocals.com', desc: 'Local businesses, listed and live' },
+  { name: 'Store', href: 'https://shop.cc3po.com', desc: 'One-of-one pieces from the catalog' },
+];
+
 const latestWork = [
   { date: 'Dec 5', text: '348 Christmas classics registered into the station\'s staging library — every disc discrepancy from the two hunts resolved on evidence.' },
   { date: 'Dec 5', text: 'Central Valley Locals moved onto Cloudflare and verified live, working submission form and all.' },
@@ -140,6 +160,21 @@ const weekStats = [
           </article>
         ))}
       </div>
+    </div>
+  </section>
+
+  <!-- ====== EVERY ROOM — the whole ecosystem, one tap each ====== -->
+  <section class="dx-rooms-section" aria-label="Every room in the Village">
+    <div class="container">
+      <div class="dx-strip-head reveal">
+        <h2 class="dx-strip-title">Every room in the Village</h2>
+        <span class="dx-strip-date">All live</span>
+      </div>
+      <ul class="dx-rooms reveal">
+        {rooms.map((room) => (
+          <li><a href={room.href} class="dx-room-link"><span class="dx-room-name">{room.name}</span><span class="dx-room-desc">{room.desc}</span></a></li>
+        ))}
+      </ul>
     </div>
   </section>
 
@@ -353,6 +388,16 @@ const weekStats = [
     .dx-stat-label { color: var(--text-secondary); font-size: 0.95rem; line-height: 1.55; margin-top: 8px; }
     .dx-stat-asof { font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 1px; text-transform: uppercase; color: var(--text-muted); margin-top: 10px; }
     .dx-close .bottom-cta-form { max-width: 720px; margin: 0 auto; }
+    .dx-rooms-section { padding: 44px 0; border-bottom: 1px solid var(--border); }
+    .dx-rooms { list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .dx-room-link {
+      display: flex; flex-direction: column; gap: 3px; min-height: 44px;
+      padding: 14px 18px; border: 1px solid var(--border); border-radius: var(--radius-sm);
+      background: var(--bg-card); text-decoration: none;
+    }
+    .dx-room-link:hover { border-color: color-mix(in srgb, var(--brand-gold) 45%, transparent); }
+    .dx-room-name { font-weight: 700; color: var(--brand-paper); }
+    .dx-room-desc { font-size: 0.85rem; color: var(--text-muted); }
     @media (max-width: 860px) {
       .dx-hero-grid { grid-template-columns: 1fr; gap: 34px; }
       .dx-hero { padding-top: calc(var(--space-3xl, 64px) + 24px); }
@@ -360,6 +405,7 @@ const weekStats = [
       .dx-hero-photo img { width: min(240px, 62vw); }
       .dx-strip-grid { grid-template-columns: 1fr; gap: 26px; }
       .dx-doors { grid-template-columns: 1fr; }
+      .dx-rooms { grid-template-columns: 1fr; }
       .dx-band { grid-template-columns: 1fr; }
       .dx-hero-ctas .dx-btn { flex: 1 1 auto; }
     }
