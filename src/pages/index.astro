@@ -1,148 +1,165 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import HeroOps from '../components/HeroOps.astro';
-import OpsPanel from '../components/OpsPanel.astro';
-import TrustBand from '../components/TrustBand.astro';
-import ShieldBand from '../components/ShieldBand.astro';
-import VignetteFeed from '../components/VignetteFeed.astro';
-import CardGrid from '../components/CardGrid.astro';
-import PricingStrip from '../components/PricingStrip.astro';
-import CTAClose from '../components/CTAClose.astro';
 
-/* Command Center (Nightshift) homepage — Shift Change #1, 2026-11-24.
-   Layout/visual rebuild to Direction A. ALL copy below is the live
-   page's own copy, verbatim; the Figma frame only set the grammar. */
+/* CC3PO.com — the entrance (simplification pass, 2026-12-05).
+   The homepage stops being a catalog and becomes a door: Carlos's
+   story first, the Village alive right now, four doors, and the
+   week's work counted honestly. Story copy is Carlos's own —
+   drawn verbatim from THE-STORY.md (canonical) and his tellings.
+   Numbers come only from the Village by the Numbers register
+   (MARKETING-THAT-SELLS-RESEARCH.md, Part 4), each with its date. */
 
-const opsRows = [
-  { time: '02:14 AM', name: 'Atlas', role: 'Infrastructure Architect', message: '"Plugin conflict detected on your site. Assigning to Sentinel for the compliance check, then I\'ll patch the server."', chip: 'Running' },
-  { name: 'Sentinel', role: 'Compliance Sentinel', message: '"Nightly WCAG scan finished — every finding goes straight onto the fix list. New CA law flagged, already drafted the fix list for Axecessor."', chip: 'Passed' },
-  { name: 'Leo', role: 'Outreach Architect', message: '"3 reviews responded to professionally. Warm follow-up scheduled for tomorrow 9 AM. No cold handshakes here."', chip: '3 Done', chipTone: 'gold' as const },
+const doors = [
+  {
+    kicker: 'Door 01 · Listen',
+    title: 'CC3PO Radio',
+    body: "Carlos's catalog, hosted, on the air right now — and the Christmas Pilot, a new carol premiering every evening at 6 PM PT, December 13–24.",
+    href: 'https://radio.cc3po.com',
+    cta: 'Listen live →',
+    proof: '372 Christmas classics in the vault · counted Dec 5, 2026',
+  },
+  {
+    kicker: 'Door 02 · Sign up',
+    title: 'Step inside',
+    body: 'Join the Advent Circuit for the premiere nights, or save a seat in the Lab\'s free January AI class — built for small businesses and nonprofits.',
+    links: [
+      { href: 'https://music.cc3po.com/advent', cta: 'Join the Advent Circuit →' },
+      { href: 'https://academy.cc3po.com', cta: 'The free January class →' },
+    ],
+    proof: 'The Applied AI & Automation Lab opens January 2027',
+  },
+  {
+    kicker: 'Door 03 · Book',
+    title: 'Book a call',
+    body: 'Talk with Carlos about your business, your site, or the agent you want built. One person on the other end — he confirms every booking personally.',
+    href: '/meet/',
+    cta: 'Book a call →',
+    proof: 'No call center. No hand-off.',
+  },
+  {
+    kicker: 'Door 04 · Buy',
+    title: 'The CC3PO Store',
+    body: 'One-of-one, art-led pieces from the catalog — the Don\'t Lose Your Way hoodie, the Christmas tees, the mug. For Christmas delivery, order by December 9.',
+    href: 'https://shop.cc3po.com',
+    cta: 'Visit the store →',
+    proof: '8 products live · counted Dec 4, 2026',
+  },
 ];
 
-const vignettes = [
-  { time: '02:14 AM', portrait: '/images/authors/atlas.webp', alt: 'Atlas', name: 'Atlas 🌍', role: 'Infrastructure Architect', message: '"Plugin conflict detected on your site. Assigning to Sentinel for the compliance check, then I\'ll patch the server."', tag: 'Running', meta: 'Infrastructure', lead: true },
-  { portrait: '/images/authors/sentinel.webp', alt: 'Sentinel', name: 'Sentinel', role: 'Compliance Sentinel', message: '"Nightly WCAG scan finished — every finding goes straight onto the fix list. New CA law flagged, already drafted the fix list for Axecessor."', tag: 'Compliance', meta: 'Passed' },
-  { portrait: '/images/authors/leo.webp', alt: 'Leo', name: 'Leo', role: 'Outreach Architect', message: '"3 reviews responded to professionally. Warm follow-up scheduled for tomorrow 9 AM. No cold handshakes here."', tag: 'Reviews', meta: '3 Done' },
-  { portrait: '/images/authors/alexandria.webp', alt: 'Alexandria', name: 'Alexandria', role: 'Knowledge', message: '"Two posts published on schedule. Blog drafted and sent to Spark for the voice pass."', tag: 'Content', tagTone: 'gold' as const, meta: 'Published' },
-  { portrait: '/images/authors/carlos.webp', alt: 'Carlos', name: 'Carlos', role: 'Founder & Conductor', message: '"The village runs itself now. My job is the vision — and making sure every small business gets this team."', tag: 'Oversight', tagTone: 'gold' as const, meta: 'Human First', conductor: true },
+const latestWork = [
+  { date: 'Dec 5', text: '348 Christmas classics registered into the station\'s staging library — every disc discrepancy from the two hunts resolved on evidence.' },
+  { date: 'Dec 5', text: 'Central Valley Locals moved onto Cloudflare and verified live, working submission form and all.' },
+  { date: 'Dec 4', text: 'Three new singles — "Without Losing Myself," "The Man I Hide," and "Diciembre Sin Prisa" — submitted to the stores.' },
 ];
 
-const trustItems = [
-  { strong: 'CA Certified Small Business', detail: 'SB #2052063' },
-  { strong: 'Latino-Owned Business' },
-  { strong: 'SB/DVBE Option Eligible' },
-  { strong: 'Se habla español' },
-];
-
-const steps = [
-  { kicker: '01', icon: '📋', title: 'Tell us about your business', body: 'Answer a few questions. The village learns your industry, your goals, your customers.' },
-  { kicker: '02', icon: '🤖', title: 'The village gets to work', body: 'Your website is watched, your reviews answered, your content created, your compliance handled. 24/7, together.' },
-  { kicker: '03', icon: '☀️', title: 'Wake up to a better business', body: 'Every morning, check your Business Health Score. The village makes it go up every month.' },
-];
-
-const priceRows = [
-  { label: 'Web developer', cost: '$5,000', included: 'Included' },
-  { label: 'IT support', cost: '$2,000', included: 'Included' },
-  { label: 'Compliance officer', cost: '$4,000', included: 'Included' },
-  { label: 'Phone system & AI receptionist', cost: '$3,000', included: 'Included' },
-  { label: 'Social media manager', cost: '$3,000', included: 'Included' },
-  { label: 'SEO consultant', cost: '$2,000', included: 'Included' },
-];
-
-const testimonials = [
-  { stars: '★★★★★', text: '"I used to spend 3 hours a day managing reviews and social media. Now I wake up and the village has done it all. My Business Health Score went from 52 to 87 in two months."', name: 'Dr. Alan Lee', role: 'Alan Lee DDS, Manteca CA' },
-  { stars: '★★★★★', text: '"The compliance scanning alone is worth it. We had 14 ADA violations we didn\'t know about. Sentinel found them, fixed them, and now we\'re clean. That would\'ve been a $4,000 fine per violation."', name: 'Matt Safdari', role: 'Top Class Fitness, Modesto CA' },
-  { stars: '★★★★★', text: '"I was skeptical about AI running my business. Then I got my first morning report and realized — they actually did everything while I slept. My Google reviews went from 3.2 to 4.7 stars."', name: 'Julius Jones', role: 'Central Valley Auto, Lathrop CA' },
+const weekStats = [
+  { value: '8', label: 'websites moved to Cloudflare and verified page by page', asof: 'Dec 4–5, 2026' },
+  { value: '372', label: 'Christmas classics hunted in person, ripped, and registered', asof: 'as of Dec 5, 2026' },
+  { value: '305', label: 'scheduled jobs the Village ran in a single night', asof: 'night of Dec 4–5, 2026' },
+  { value: '596', label: 'songs in the catalog — about 41 hours of music', asof: 'as of Dec 4, 2026' },
+  { value: '288,401', label: 'plays on SoundCloud', asof: 'as of Dec 4, 2026' },
+  { value: '1,102', label: 'visits across the fleet\'s sites in 7 days', asof: 'as of Dec 4, 2026' },
 ];
 ---
 
-<Layout title="CC3PO — The AI Village That Runs Your Business" description="CC3PO — a team of AI agents that runs your business: compliance monitoring, website management, IT support, AI automation, and phone systems. One team, 24/7.">
+<Layout title="CC3PO — The Person Who Helps You Build" description="Carlos Cabrales III of Lathrop, CA — he trained Tesla's Autopilot labels, then left to build his own things: a Village of AI agents, a radio station, a store, and a Lab opening January 2027. Listen, sign up, book, buy.">
   <!-- ============================================================
-       CC3PO.com — Command Center (Nightshift) · Shift Change #1
-       Night/navy + gold · The Village Working Together
+       CC3PO.com — The Entrance · simplification pass 2026-12-05
+       Story first · the Village alive · four doors · counted proof
   ============================================================ -->
 
-  <HeroOps
-    eyebrow="A Village of AI Specialists · Working for You, 24/7"
-    titleLead="The Village that"
-    titleAccent="runs your business."
-    sub="Compliance, web, IT, and AI — not as scattered tools, but as a living village of specialists who work together overnight so you wake up protected, automated, and ahead."
-    location="Based in Lathrop, CA — Serving San Joaquin County & All 58 California Counties"
-  >
-    <Fragment slot="mobile-cta">
-<div class="lux-hero-cta-mobile show-mobile-only reveal">
-        <a href="#cta" class="btn btn-primary btn-glow" style="width:100%;max-width:320px;justify-content:center;font-size:16px;">
-          🔍 Scan My Business — Free
-        </a>
-        <p style="margin-top:8px;color:var(--text-secondary);font-size:0.8rem;text-align:center;">30 seconds · No credit card</p>
-      </div>
-    </Fragment>
-    <OpsPanel slot="panel" score={87} changeLabel="↑ 14 from last month" rows={opsRows} />
-<div class="lux-form-wrap reveal hide-mobile-form" id="lead-form">
-        <div class="lux-form-head">
-          <span class="lux-form-badge">Free Business Scan</span>
-          <div class="lux-form-title">See where you stand</div>
-          <div class="lux-form-sub">30 seconds · No credit card · Real recommendations</div>
+  <!-- ====== HERO — the story spine ====== -->
+  <section class="dx-hero">
+    <div class="container dx-hero-grid">
+      <div class="reveal">
+        <p class="dx-eyebrow">Carlos Cabrales III · Lathrop, California</p>
+        <h1 class="dx-h1">The person who <em>helps you build.</em></h1>
+        <p class="dx-spine">I'm Carlos. I grew up in an apartment with eleven cousins and my mom and dad, in a family where learning didn't come easy — and I learned early how people hold each other up. Years later I was at Tesla, on the Autopilot team, training the labels frame by frame — 120 hours at a pull, 24 straight days — teaching machines to see. Meeting Elon Musk there taught me I was more than capable of starting my own things. So I left, and I started them: a Village of AI agents, a radio station, a store, and a Lab opening this January. I don't see it as a business. I see it as a persona — a lifestyle.</p>
+        <div class="dx-hero-ctas">
+          <a href="https://radio.cc3po.com" class="dx-btn dx-btn-gold">🎧 Listen live</a>
+          <a href="/meet/" class="dx-btn dx-btn-ghost">Book a call</a>
+          <a href="#story" class="dx-btn dx-btn-text">Read the whole story ↓</a>
         </div>
-        <form class="lead-form" id="hero-lead-form" novalidate>
-          <div class="form-group">
-            <label for="lf-name">Name</label>
-            <input type="text" id="lf-name" name="name" required aria-required="true" placeholder="Your name" />
-          </div>
-          <div class="form-group">
-            <label for="lf-email">Email</label>
-            <input type="email" id="lf-email" name="email" required aria-required="true" placeholder="you@yourbusiness.com" />
-          </div>
-          <div class="form-group">
-            <label for="lf-website">Website URL</label>
-            <input type="url" id="lf-website" name="website" placeholder="https://yourbusiness.com" />
-          </div>
-          <div class="form-group full">
-            <label for="lf-need">What do you need help with?</label>
-            <select id="lf-need" name="need">
-              <option value="">Select an option…</option>
-              <option value="compliance">Compliance Monitoring</option>
-              <option value="website">Website Design & Management</option>
-              <option value="it-support">IT Support</option>
-              <option value="ai-automation">AI & Automation</option>
-              <option value="phone-systems">Phone Systems</option>
-              <option value="all">All of the above</option>
-            </select>
-          </div>
-          <div class="form-actions">
-            <button type="submit" class="btn btn-primary btn-glow" style="position:relative">
-              <span class="btn-icon">🔍</span> Scan My Business — Free
-            </button>
-          </div>
-          <div class="form-message" id="lf-message"></div>
-        </form>
+        <p class="dx-hero-note">Based in Lathrop, CA — serving San Joaquin County &amp; all 58 California counties · Se habla español</p>
       </div>
-  </HeroOps>
+      <div class="dx-hero-photo reveal">
+        <img src="/images/carlos.jpg" alt="Carlos Cabrales III, founder of CC3PO" width="480" height="480" loading="eager" />
+        <p class="dx-photo-cap">Carlos Cabrales III — founder, host, and the human in the loop.</p>
+      </div>
+    </div>
+  </section>
 
-  <TrustBand items={trustItems} />
+  <!-- ====== ALIVENESS STRIP — true today, dated ====== -->
+  <section class="dx-strip" aria-label="The Village right now">
+    <div class="container">
+      <div class="dx-strip-head reveal">
+        <h2 class="dx-strip-title">The Village, right now</h2>
+        <span class="dx-strip-date">Updated Dec 5, 2026</span>
+      </div>
+      <div class="dx-strip-grid">
+        <div class="dx-onair reveal">
+          <p class="dx-onair-label">📻 On the air today</p>
+          <p>CC3PO Radio is broadcasting Carlos's catalog in hosted rotation, with Central Valley weather blocks through the day. The Christmas Pilot opens <strong>December 13</strong> — a new carol premiering every evening at 6 PM PT.</p>
+          <a href="https://radio.cc3po.com" class="dx-inline-link">Hear it now →</a>
+        </div>
+        <div class="dx-latest reveal">
+          <p class="dx-onair-label">Latest work</p>
+          <ul>
+            {latestWork.map((item) => (
+              <li><span class="dx-latest-date">{item.date}</span> {item.text}</li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
 
-  <ShieldBand
-    badge="🛡️ Worried about ADA website claims?"
-    title="Central Valley Compliance Shield"
-    body="Monitoring and fix-it guidance from $297/mo, or a one-time $495 Fix Sprint. Got a letter already? Talk to an attorney first, then we can help fix the site."
-  >
-    <a href="/pricing/#compliance" class="btn btn-primary btn-glow" style="white-space:nowrap;">See Plans →</a>
-    <a href="tel:+12097011137" class="btn btn-secondary" style="white-space:nowrap;">📞 Talk to Carlos</a>
-  </ShieldBand>
+  <!-- ====== THE DOORS ====== -->
+  <section class="section dx-doors-section" id="doors">
+    <div class="container">
+      <div class="section-header reveal">
+        <div class="section-label">Four doors</div>
+        <h2 class="section-title">Come in.</h2>
+        <p class="section-desc">Everything the Village makes is behind one of these. Pick the one that's yours.</p>
+      </div>
+      <div class="dx-doors">
+        {doors.map((door) => (
+          <article class="dx-door reveal">
+            <p class="dx-door-kicker">{door.kicker}</p>
+            <h3 class="dx-door-title">{door.title}</h3>
+            <p class="dx-door-body">{door.body}</p>
+            {door.href && <a href={door.href} class="dx-btn dx-btn-gold dx-door-cta">{door.cta}</a>}
+            {door.links && (
+              <div class="dx-door-links">
+                {door.links.map((link) => (
+                  <a href={link.href} class="dx-btn dx-btn-gold dx-door-cta">{link.cta}</a>
+                ))}
+              </div>
+            )}
+            <p class="dx-door-proof">{door.proof}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
 
-  <VignetteFeed
-    label="The Village at Work"
-    titleLead="A team of AI agents."
-    titleRest="Working while you sleep."
-    desc="This is what happens every night inside the village — real agents, real roles, cooperating on real work for your business."
-    cards={vignettes}
-    scoreLabel="Business Health Score"
-    scoreValue="87"
-    scoreMax="/100"
-    scoreChange="↑ 14 from last month"
-    moreHref="/team/"
-    moreText="Meet the village →"
-  />
+  <!-- ====== THE STORY — Carlos's own words, in full ====== -->
+  <section class="section dx-story" id="story">
+    <div class="container dx-story-inner">
+      <div class="section-header reveal">
+        <div class="section-label">The story</div>
+        <h2 class="section-title">Why this exists.</h2>
+      </div>
+      <div class="reveal dx-story-body">
+        <p>I'm Carlos Cabrales III — founder of CC3PO in California's Central Valley, and a storyteller before anything else.</p>
+        <p>I grew up in an apartment with eleven cousins and my mom and dad, in a family where learning didn't come easy — and I learned early how people hold each other up. At Tesla I worked the Autopilot team in stretches that felt like four years — 120 hours at a pull, 24 straight days — training the labels frame by frame, teaching machines to see with precision. That discipline never left me: run it, label everything, annotate, improve.</p>
+        <p>The music came first for my mental health — 500+ songs that started as a way to stay, and became a catalog. People say AI destroyed their lives; for me it gave my life meaning. Now I build that way on the side of a full-time public-sector IT job, in IT since 2011: a multi-agent Village that runs my company's operations, an internet radio station, and the Applied AI &amp; Automation Lab, opening January 2027, so small businesses and nonprofits can learn what actually runs without you. My path here ran through the stack the slow way — WordPress and PHP sites, hand-written HTML, then Python, then local models and agents. I didn't arrive from a lab; I built my way up from websites.</p>
+        <p>I may be one of the first Latinos to run a system like this from the inside — so I'm building the room I couldn't find: the Lab. If you're building agents for real businesses, I want to compare notes — and to learn what we're missing.</p>
+        <p class="dx-story-sign">— Carlos Cabrales III</p>
+        <p class="dx-crisis">If you're carrying something heavy yourself: call or text <a href="tel:988">988</a> (Suicide and Crisis Lifeline, US), or text TALK to <a href="sms:741741">741741</a> (Crisis Text Line).</p>
+      </div>
+    </div>
+  </section>
 
 <!-- ====== FEATURED VIDEO ====== -->
   <section class="section" id="featured-video">
@@ -182,32 +199,44 @@ const testimonials = [
     </div>
   </section>
 
-  <CardGrid
-    label="How It Works"
-    title="Three steps. Better business."
-    items={steps}
-  />
+  <style is:inline>
+    /* Featured-video section: keep the standing markup, tune its
+       section label to the Nightshift mono/gold grammar. */
+    #featured-video .section-label {
+      font-family: var(--font-mono); color: var(--brand-gold);
+      border: none; background: none; border-radius: 0; padding: 0;
+      letter-spacing: 3px;
+    }
+  </style>
 
-  <PricingStrip
-    label="The Math"
-    title="Hire one village, not six vendors."
-    head={['Hire Separately', 'Cost/mo', 'CC3PO Village']}
-    rows={priceRows}
-    total={{ label: 'Total', cost: '$19,000/mo', included: '$497/mo · by consultation' }}
-  />
+  <!-- ====== WHAT THE VILLAGE DID THIS WEEK — counted, dated ====== -->
+  <section class="section dx-band-section">
+    <div class="container">
+      <div class="section-header reveal">
+        <div class="section-label">Proof, not promises</div>
+        <h2 class="section-title">What the Village did this week.</h2>
+        <p class="section-desc">Counted from the Village's own records. Every number carries its date — if a number can't be re-proven, it comes down.</p>
+      </div>
+      <div class="dx-band">
+        {weekStats.map((stat) => (
+          <div class="dx-stat reveal">
+            <div class="dx-stat-value">{stat.value}</div>
+            <div class="dx-stat-label">{stat.label}</div>
+            <div class="dx-stat-asof">{stat.asof}</div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
 
-  <CardGrid
-    label="Proof"
-    title="Real businesses. Real results."
-    variant="quote"
-    items={testimonials}
-  />
-
-  <CTAClose
-    heading="Your business status is waiting."
-    sub="Find out where you stand — free, in 30 seconds. Let the village show you what it can do."
-    trust={['✓ No credit card', '✓ 30-second scan', '✓ Real recommendations', '✓ Continuous WCAG 2.2 AA monitoring starts today']}
-  >
+  <!-- ====== CLOSING — the free scan + the Signal (standing forms, unchanged) ====== -->
+  <section class="section dx-close">
+    <div class="container">
+      <div class="section-header reveal">
+        <div class="section-label">Start here</div>
+        <h2 class="section-title">See where your business stands.</h2>
+        <p class="section-desc">The free scan takes 30 seconds — no credit card, real recommendations. Or take a door above; they're all open.</p>
+      </div>
 <div class="bottom-cta-form reveal" id="bottom-lead-form-wrap">
           <form class="lead-form" id="bottom-lead-form" novalidate>
             <div class="form-group"><label for="blf-name">Name</label><input type="text" id="blf-name" name="name" required aria-required="true" placeholder="Your name" /></div>
@@ -232,7 +261,6 @@ const testimonials = [
             <div class="form-message" id="blf-message"></div>
           </form>
         </div>
-    <Fragment slot="newsletter">
 <div id="newsletter" class="reveal" style="text-align:center;max-width:600px;margin:56px auto 0;">
           <div class="section-label">Stay in the loop</div>
           <h2 class="section-title" style="font-size:clamp(1.5rem,3vw,2rem);">Get the Signal. Free business insights, every week.</h2>
@@ -245,16 +273,95 @@ const testimonials = [
           <p id="newsletter-message" style="margin-top:12px;font-size:0.85rem;color:var(--accent);display:none;"></p>
           <p style="margin-top:8px;font-size:0.8rem;color:var(--text-secondary);">No spam. Unsubscribe anytime.</p>
         </div>
-    </Fragment>
-  </CTAClose>
+    </div>
+  </section>
 
-  <style is:inline>
-    /* Featured-video section: keep the standing markup, tune its
-       section label to the Nightshift mono/gold grammar. */
-    #featured-video .section-label {
-      font-family: var(--font-mono); color: var(--brand-gold);
-      border: none; background: none; border-radius: 0; padding: 0;
-      letter-spacing: 3px;
+  <style>
+    /* Entrance styles — fleet tokens only. Gold carries ink text
+       (the nav-cta pattern); nothing here puts white on the accent. */
+    .dx-eyebrow {
+      font-family: var(--font-mono); font-size: 0.8rem; font-weight: 700;
+      letter-spacing: 2.5px; text-transform: uppercase; color: var(--brand-gold);
+      margin-bottom: 18px;
+    }
+    .dx-hero { padding: calc(var(--space-4xl, 96px) + 24px) 0 var(--space-3xl, 64px); }
+    .dx-hero-grid {
+      display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 48px; align-items: center;
+    }
+    .dx-h1 {
+      font-family: 'Fraunces', Georgia, serif; font-weight: 600;
+      font-size: clamp(2.4rem, 5.2vw, 4rem); line-height: 1.08; color: var(--brand-paper);
+      margin-bottom: 22px;
+    }
+    .dx-h1 em { font-style: italic; color: var(--brand-gold); }
+    .dx-spine { font-size: 1.075rem; line-height: 1.75; color: var(--text-secondary); max-width: 56ch; }
+    .dx-hero-ctas { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 30px; align-items: center; }
+    .dx-btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      min-height: 50px; padding: 13px 26px; border-radius: var(--radius-sm);
+      font-weight: 700; font-size: 1rem; text-decoration: none; line-height: 1.2;
+      transition: transform 0.2s, box-shadow 0.2s, background 0.2s;
+    }
+    .dx-btn:hover { transform: translateY(-2px); }
+    .dx-btn-gold { background: var(--brand-gold); color: var(--brand-ink); box-shadow: 0 2px 14px color-mix(in srgb, var(--brand-gold) 25%, transparent); }
+    .dx-btn-gold:hover { background: color-mix(in srgb, var(--brand-gold) 85%, var(--brand-paper)); color: var(--brand-ink); }
+    .dx-btn-ghost { background: color-mix(in srgb, var(--brand-paper) 6%, transparent); color: var(--brand-paper); border: 1px solid var(--border); }
+    .dx-btn-ghost:hover { background: color-mix(in srgb, var(--brand-paper) 10%, transparent); color: var(--brand-paper); }
+    .dx-btn-text { color: var(--brand-gold); padding: 13px 6px; }
+    .dx-btn-text:hover { color: var(--brand-paper); }
+    .dx-hero-note { margin-top: 22px; font-size: 0.85rem; color: var(--text-muted); }
+    .dx-hero-photo { text-align: center; }
+    .dx-hero-photo img {
+      width: min(380px, 80vw); height: auto; aspect-ratio: 1; object-fit: cover;
+      border-radius: 50%; border: 3px solid color-mix(in srgb, var(--brand-gold) 55%, transparent);
+      box-shadow: 0 18px 50px rgba(0,0,0,0.45);
+    }
+    .dx-photo-cap { margin-top: 16px; font-size: 0.85rem; color: var(--text-muted); }
+    .dx-strip {
+      border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+      background: var(--brand-surface-dark); padding: 44px 0;
+    }
+    .dx-strip-head { display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: baseline; justify-content: space-between; margin-bottom: 22px; }
+    .dx-strip-title { font-family: 'Fraunces', Georgia, serif; font-size: 1.55rem; font-weight: 600; color: var(--brand-paper); }
+    .dx-strip-date { font-family: var(--font-mono); font-size: 0.75rem; letter-spacing: 1.5px; text-transform: uppercase; color: var(--brand-gold); }
+    .dx-strip-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 36px; }
+    .dx-onair-label { font-family: var(--font-mono); font-size: 0.78rem; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--brand-gold); margin-bottom: 10px; }
+    .dx-onair p, .dx-latest li { color: var(--text-secondary); line-height: 1.65; font-size: 0.98rem; }
+    .dx-inline-link { color: var(--brand-gold); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; display: inline-block; margin-top: 10px; }
+    .dx-inline-link:hover { color: var(--brand-paper); }
+    .dx-latest ul { list-style: none; display: flex; flex-direction: column; gap: 12px; }
+    .dx-latest-date { font-family: var(--font-mono); font-size: 0.78rem; font-weight: 700; color: var(--brand-gold); margin-right: 6px; white-space: nowrap; }
+    .dx-doors { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+    .dx-door {
+      background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-md);
+      padding: 30px; display: flex; flex-direction: column; gap: 12px;
+    }
+    .dx-door-kicker { font-family: var(--font-mono); font-size: 0.75rem; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--brand-gold); }
+    .dx-door-title { font-family: 'Fraunces', Georgia, serif; font-size: 1.6rem; font-weight: 600; color: var(--brand-paper); }
+    .dx-door-body { color: var(--text-secondary); line-height: 1.65; flex: 1; }
+    .dx-door-cta { align-self: flex-start; }
+    .dx-door-links { display: flex; flex-direction: column; gap: 10px; align-items: flex-start; }
+    .dx-door-proof { font-size: 0.82rem; color: var(--text-muted); border-top: 1px solid var(--border); padding-top: 12px; }
+    .dx-story-inner { max-width: 780px; }
+    .dx-story-body p { font-size: 1.075rem; line-height: 1.8; color: var(--text-secondary); margin-bottom: 20px; }
+    .dx-story-sign { font-family: 'Fraunces', Georgia, serif; font-style: italic; color: var(--brand-paper) !important; }
+    .dx-crisis { font-size: 0.9rem !important; color: var(--text-muted) !important; border-top: 1px solid var(--border); padding-top: 16px; }
+    .dx-crisis a { color: var(--brand-gold); text-decoration: underline; text-underline-offset: 3px; }
+    .dx-band { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+    .dx-stat { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 26px; text-align: left; }
+    .dx-stat-value { font-size: 2.3rem; font-weight: 800; color: var(--brand-gold); line-height: 1.1; }
+    .dx-stat-label { color: var(--text-secondary); font-size: 0.95rem; line-height: 1.55; margin-top: 8px; }
+    .dx-stat-asof { font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 1px; text-transform: uppercase; color: var(--text-muted); margin-top: 10px; }
+    .dx-close .bottom-cta-form { max-width: 720px; margin: 0 auto; }
+    @media (max-width: 860px) {
+      .dx-hero-grid { grid-template-columns: 1fr; gap: 34px; }
+      .dx-hero { padding-top: calc(var(--space-3xl, 64px) + 24px); }
+      .dx-hero-photo { order: -1; }
+      .dx-hero-photo img { width: min(240px, 62vw); }
+      .dx-strip-grid { grid-template-columns: 1fr; gap: 26px; }
+      .dx-doors { grid-template-columns: 1fr; }
+      .dx-band { grid-template-columns: 1fr; }
+      .dx-hero-ctas .dx-btn { flex: 1 1 auto; }
     }
   </style>
 
