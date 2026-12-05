@@ -58,7 +58,7 @@
    do not hand-invent values here. Site legacy names alias the token names. */
 :root {
   /* Fleet tokens — Color/Brand */
-  --brand-navy: #0f3460;
+  --brand-navy: #19314e;
   --brand-gold: #e6a50f;
   --brand-silver: #98a6b3;
   --brand-bronze: #c56520;
@@ -1151,7 +1151,7 @@ a:focus-visible, button:focus-visible {
   min-height: 20px;
 }
 .lead-form .form-message.success { color: var(--success); }
-.lead-form .form-message.error { color: var(--red); }
+.lead-form .form-message.error { color: var(--semantic-danger-tint); }
 
 /* ===== BOTTOM CTA FORM ===== */
 .bottom-cta-form {
@@ -1179,6 +1179,20 @@ a:focus-visible, button:focus-visible {
 }
 .nav-logo-icon { display: none; }
 .nav-logo-full { display: block; }
+/* Ruled lockup (2026-11-29): the full variant is the wide navy glitch band;
+   it carries its own #19314e ground, so no surface/padding behind it. */
+.nav-logo-img.nav-logo-full {
+  width: 132px; height: 44px;
+  padding: 0;
+  background: #19314e;
+  object-fit: contain;
+}
+.nav-logo-img.nav-logo-icon {
+  width: 40px; height: 40px;
+  padding: 0;
+  background: #19314e;
+  object-fit: cover;
+}
 
 /* ===== FOUNDER PHOTO ===== */
 .founder-avatar-img {
