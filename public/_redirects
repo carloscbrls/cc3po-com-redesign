@@ -1,16 +1,7 @@
 /sitemap.xml /sitemap-index.xml 301
 /is-your-site-legal/* /audit/:splat 301!
 
-# Tool subdomain redirects (audit is now on Netlify audit-cc3po-2026, contract/video still on bolt)
-contract.cc3po.com/* https://cc3po-ai-contract-an-o9vh.bolt.host/:splat 301!
-video.cc3po.com/* https://cc3po-ai-video-studi-xi3s.bolt.host/:splat 301!
-
-# Product subdomains → path-based (consolidated architecture)
-shield.cc3po.com/* /products/shield/:splat 301!
-fortress.cc3po.com/* /products/fortress/:splat 301!
-citadel.cc3po.com/* /products/citadel/:splat 301!
-offers.cc3po.com/* /services/:splat 301!
-pricing.cc3po.com/* /pricing/:splat 301!
-login.cc3po.com/* /get-started/:splat 301!
-support.cc3po.com/* /support/:splat 301!
-podcast.cc3po.com/* /podcast/:splat 301!
+# Subdomain redirect rules (contract/video/shield/fortress/citadel/offers/pricing/
+# login/support/podcast) were removed 2026-12-05: each of those subdomains has its
+# own DNS record pointing at its own host, so those requests never reach this site,
+# and hostname-style rules are Netlify-only syntax that Pages does not honor.
