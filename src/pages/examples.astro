@@ -1,0 +1,134 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+/* Examples hub — the showroom (added 2026-12-14, chamber build).
+   Inventory = the WordPress example fleet from the portfolio-examples
+   records (~/workspace/integrations/portfolio-examples/STATE.md).
+   Every card's site was verified live (HTTP 200 + real content) on
+   2026-12-14 before being listed. Card lines are the factual
+   market/city lines from the existing CCFamily examples hub.
+   Group labels are connective structure only — no new claims. */
+
+const groups = [
+  {
+    label: 'Home & trade services',
+    items: [
+      { name: 'Delta Home Services', line: 'Home Services · Central Valley, CA', href: 'https://carlosc500.sg-host.com/', img: '/examples/delta-home-services.webp' },
+      { name: 'Pacific Auto Care', line: 'Auto Repair & Service · Stockton, CA', href: 'https://carlosc507.sg-host.com/', img: '/examples/pacific-auto-care.webp' },
+    ],
+  },
+  {
+    label: 'Food & drink',
+    items: [
+      { name: 'Casa Verde Cocina', line: 'Mexican Kitchen & Catering · Modesto, CA', href: 'https://carlosc502.sg-host.com/', img: '/examples/casa-verde-cocina.webp' },
+      { name: 'Harvest Table Bakery & Café', line: 'Bakery & Café · Modesto, CA', href: 'https://carlosc508.sg-host.com/', img: '/examples/harvest-table-bakery.webp' },
+    ],
+  },
+  {
+    label: 'Health, beauty & fitness',
+    items: [
+      { name: 'BrightPath Dental', line: 'Family & Cosmetic Dentistry · Lathrop, CA', href: 'https://carlosc501.sg-host.com/', img: '/examples/brightpath-dental.webp' },
+      { name: 'Valley Glow Med Spa', line: 'Med Spa & Aesthetics · Tracy, CA', href: 'https://carlosc504.sg-host.com/', img: '/examples/valley-glow-med-spa.webp' },
+      { name: 'IronWorks Fitness', line: 'Gym & Personal Training · Manteca, CA', href: 'https://carlosc505.sg-host.com/', img: '/examples/ironworks-fitness.webp' },
+    ],
+  },
+  {
+    label: 'Professional services',
+    items: [
+      { name: 'Hartwell Law Group', line: 'Estate Planning & Family Law · Stockton, CA', href: 'https://carlosc503.sg-host.com/', img: '/examples/hartwell-law-group.webp' },
+      { name: 'Summit Realty Group', line: 'Real Estate · Lathrop, CA', href: 'https://carlosc506.sg-host.com/', img: '/examples/summit-realty-group.webp' },
+    ],
+  },
+  {
+    label: 'Community',
+    items: [
+      { name: 'Valley Hope Community Center', line: 'Nonprofit Community Center · Lathrop, CA', href: 'https://carlosc513.sg-host.com/', img: '/examples/valley-hope-community-center.webp' },
+    ],
+  },
+  {
+    label: 'Custom AI builds',
+    items: [
+      { name: 'A Village of Their Own', line: 'Custom Agent Build · Lathrop, CA', href: 'https://carlosc514.sg-host.com/', img: '/examples/a-village-of-their-own.webp' },
+      { name: 'The Voice That Answers', line: 'AI Receptionist · Stockton, CA', href: 'https://carlosc516.sg-host.com/', img: '/examples/the-voice-that-answers.webp' },
+      { name: 'The Lab Door', line: 'Applied AI & Automation Lab · Lathrop, CA', href: 'https://carlosc518.sg-host.com/', img: '/examples/the-lab-door.webp' },
+    ],
+  },
+];
+---
+
+<Layout title="Example Websites — See the Work | CC3PO" description="Thirteen live example websites built by CC3PO — one for each kind of Central Valley business: home services, dental, restaurant, legal, med spa, fitness, real estate, auto repair, bakery, nonprofit, and custom AI builds.">
+  <section class="section ex-hero" id="main-content">
+    <div class="container">
+      <div class="section-header reveal">
+        <div class="section-label">Examples</div>
+        <h1 class="section-title">Websites built for businesses like yours</h1>
+        <p class="section-desc">Thirteen live examples — one for each kind of business we serve across the Central Valley. Find yours and visit the full site: real pages, real starting prices, and the same care we'd put into yours.</p>
+      </div>
+    </div>
+  </section>
+
+  {groups.map((group) => (
+    <section class="ex-group">
+      <div class="container">
+        <h2 class="ex-group-title reveal">{group.label}</h2>
+        <div class="ex-grid">
+          {group.items.map((item) => (
+            <article class="ex-card reveal">
+              <img src={item.img} alt="" width="640" height="400" loading="lazy" />
+              <div class="ex-card-body">
+                <h3>{item.name}</h3>
+                <p>{item.line}</p>
+                <a href={item.href} target="_blank" rel="noopener" aria-label={`Visit the live site — ${item.name} example`}>Visit the live site →</a>
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+  ))}
+
+  <section class="section ex-close">
+    <div class="container">
+      <div class="section-header reveal">
+        <p class="section-desc">Every site above is a live example website — a design sample for illustration.</p>
+        <h2 class="section-title">Start with a conversation, not a checkout button.</h2>
+        <p class="section-desc">Found the one closest to what you want? <a class="ex-inline" href="/services/websites/">See what a website like these costs</a> — then let's talk about yours.</p>
+      </div>
+      <div class="ex-contact reveal">
+        <a class="btn btn-primary" href="tel:+12097011137">Call or text (209) 701-1137</a>
+        <a class="btn btn-secondary" href="mailto:carloscbrls@gmail.com">carloscbrls@gmail.com</a>
+      </div>
+    </div>
+  </section>
+
+  <style>
+    .ex-hero { padding-bottom: 8px; }
+    .ex-group { padding: 26px 0; }
+    .ex-group-title {
+      font-family: var(--font-mono); font-size: 0.82rem; font-weight: 700;
+      letter-spacing: 2.5px; text-transform: uppercase; color: var(--brand-gold);
+      margin-bottom: 20px;
+    }
+    .ex-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+    .ex-card {
+      background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-md);
+      overflow: hidden; display: flex; flex-direction: column;
+    }
+    .ex-card img { width: 100%; height: 170px; object-fit: contain; display: block; background: #ffffff; padding: 18px; box-sizing: border-box; }
+    .ex-card-body { padding: 22px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+    .ex-card-body h3 { font-family: 'Fraunces', Georgia, serif; font-size: 1.3rem; font-weight: 600; color: var(--brand-paper); line-height: 1.25; }
+    .ex-card-body p { color: var(--text-secondary); line-height: 1.6; font-size: 0.95rem; flex: 1; }
+    .ex-card-body a { color: var(--brand-gold); font-weight: 700; text-decoration: none; display: inline-flex; align-items: center; min-height: 44px; }
+    .ex-card-body a:hover { color: var(--brand-paper); text-decoration: underline; text-underline-offset: 3px; }
+    .ex-close { background: var(--brand-surface-dark); border-top: 1px solid var(--border); margin-top: 30px; }
+    .ex-inline { color: var(--brand-gold); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; display: inline-block; padding: 10px 0; }
+    .ex-inline:hover { color: var(--brand-paper); }
+    .ex-contact { display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; }
+    .ex-contact .btn { min-height: 50px; padding: 13px 26px; font-size: 1rem; }
+    @media (max-width: 900px) { .ex-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 600px) {
+      .ex-grid { grid-template-columns: 1fr; }
+      .ex-contact .btn { flex: 1 1 auto; }
+    }
+  </style>
+</Layout>

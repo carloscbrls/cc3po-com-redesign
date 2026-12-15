@@ -134,6 +134,22 @@ const weekStats = [
     </div>
   </section>
 
+
+  <!-- ====== WEBSITES FOR LOCAL BUSINESSES — offer strip (added 2026-12-14) ====== -->
+  <section class="dx-offer-strip" aria-label="Websites for local businesses">
+    <div class="container dx-offer-inner reveal">
+      <div class="dx-offer-text">
+        <p class="dx-onair-label">For local businesses</p>
+        <h2 class="dx-offer-title">Websites that work — and keep working.</h2>
+        <p class="dx-offer-body">Website builds, care plans, and a free plain-language survey of your website and email — with live examples you can browse first.</p>
+      </div>
+      <div class="dx-offer-links">
+        <a href="/services/websites/" class="dx-btn dx-btn-gold">See the offer →</a>
+        <a href="/examples/" class="dx-inline-link">Browse the examples →</a>
+      </div>
+    </div>
+  </section>
+
   <!-- ====== THE DOORS ====== -->
   <section class="section dx-doors-section" id="doors">
     <div class="container">
@@ -366,6 +382,17 @@ const weekStats = [
     .dx-inline-link:hover { color: var(--brand-paper); }
     .dx-latest ul { list-style: none; display: flex; flex-direction: column; gap: 12px; }
     .dx-latest-date { font-family: var(--font-mono); font-size: 0.78rem; font-weight: 700; color: var(--brand-gold); margin-right: 6px; white-space: nowrap; }
+
+    .dx-offer-strip {
+      border-bottom: 1px solid var(--border);
+      padding: 44px 0;
+    }
+    .dx-offer-inner { display: flex; flex-wrap: wrap; gap: 22px 40px; align-items: center; justify-content: space-between; }
+    .dx-offer-text { max-width: 640px; }
+    .dx-offer-title { font-family: 'Fraunces', Georgia, serif; font-size: 1.55rem; font-weight: 600; color: var(--brand-paper); margin-bottom: 10px; }
+    .dx-offer-body { color: var(--text-secondary); line-height: 1.65; font-size: 0.98rem; }
+    .dx-offer-links { display: flex; flex-direction: column; gap: 6px; align-items: flex-start; }
+    .dx-offer-links .dx-inline-link { padding: 10px 0; }
     .dx-doors { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
     .dx-door {
       background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-md);

@@ -1,0 +1,115 @@
+---
+import Layout from '../../layouts/Layout.astro';
+
+/* IT-services offer page (added 2026-12-14, chamber build).
+   Copy is Carlos's approved text ONLY: the offer copy block from
+   ~/workspace/content/cc3po/it-services-offer-page-DRAFT-2026-12-13.md
+   and the printed one-pager (chamber-prep-2026-12-15) — the same words
+   on the handouts going out at the Dec 15 chamber meeting.
+   No new claims, prices, or testimonials. */
+---
+
+<Layout title="Websites That Work — Website Services for Local Businesses | CC3PO" description="Websites that work — and keep working. Small-business websites built by Carlos Cabrales through CC3PO: $1,500–$3,000 fixed price, care plans $75–$200/month, and a free plain-language infrastructure survey.">
+  <section class="section ws-hero" id="main-content">
+    <div class="container">
+      <div class="section-header reveal">
+        <div class="section-label">Website services</div>
+        <h1 class="section-title">Websites that work — and keep working</h1>
+      </div>
+      <div class="ws-copy reveal">
+        <p>I'm Carlos Cabrales. I run IT systems for a housing authority in the Central Valley — websites, email, help desk, and the systems staff and residents use every day — and I build websites for local businesses through CC3PO.</p>
+        <p>Every site I build is checked against the same standard I hold my own sites to: it has to work on a phone, load clean, and pass an accessibility audit (WCAG 2.2 AA) — because a site your customers can't use isn't finished, and accessibility lawsuits are not theoretical anymore.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section ws-offer">
+    <div class="container">
+      <div class="section-header reveal">
+        <h2 class="section-title">What you get</h2>
+      </div>
+      <div class="ws-cards">
+        <div class="ws-card reveal">
+          <h3>A website built for your actual customers</h3>
+          <p>Fixed price agreed before work starts — most land between $1,500 and $3,000.</p>
+        </div>
+        <div class="ws-card reveal">
+          <h3>A care plan so it keeps working</h3>
+          <p>Updates, backups, and someone local who answers — $75–$200/month.</p>
+        </div>
+        <div class="ws-card reveal">
+          <h3>A plain-language infrastructure survey</h3>
+          <p>A look at your website, email, and systems: what to fix first, and why. The look itself is free.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section ws-work">
+    <div class="container">
+      <div class="section-header reveal">
+        <div class="section-label">See the work</div>
+        <h2 class="section-title">Live proof, not promises</h2>
+        <p class="section-desc">No mockups of work I haven't done. The sites are live — come look at them, and at the radio station and client systems my team runs every day.</p>
+      </div>
+      <div class="ws-cards">
+        <a class="ws-card ws-card-link reveal" href="/examples/">
+          <h3>Example websites</h3>
+          <p>Browse the live example sites, grouped by kind of business, and find the one closest to yours.</p>
+          <span class="ws-card-cta">Browse the examples →</span>
+        </a>
+        <a class="ws-card ws-card-link reveal" href="https://montereymagician.com" target="_blank" rel="noopener">
+          <h3>Monterey Magician</h3>
+          <p>A client's live website.</p>
+          <span class="ws-card-cta">Visit the site →</span>
+        </a>
+        <a class="ws-card ws-card-link reveal" href="https://dralanlee.com" target="_blank" rel="noopener">
+          <h3>Dr. Alan Lee DDS</h3>
+          <p>A client's live website.</p>
+          <span class="ws-card-cta">Visit the site →</span>
+        </a>
+        <a class="ws-card ws-card-link reveal" href="https://radio.cc3po.com" target="_blank" rel="noopener">
+          <h3>CC3PO Radio</h3>
+          <p>The station, on air now.</p>
+          <span class="ws-card-cta">Listen live →</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section ws-close">
+    <div class="container">
+      <div class="section-header reveal">
+        <h2 class="section-title">Start with a conversation, not a checkout button.</h2>
+      </div>
+      <div class="ws-contact reveal">
+        <a class="btn btn-primary" href="tel:+12097011137">Call or text (209) 701-1137</a>
+        <a class="btn btn-secondary" href="mailto:carloscbrls@gmail.com">carloscbrls@gmail.com</a>
+      </div>
+    </div>
+  </section>
+
+  <style>
+    .ws-hero { padding-bottom: 0; }
+    .ws-copy { max-width: 720px; margin: 0 auto; display: flex; flex-direction: column; gap: 18px; }
+    .ws-copy p { font-size: 17px; line-height: 1.7; color: var(--text-secondary); }
+    .ws-offer, .ws-close { background: var(--brand-surface-dark); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+    .ws-cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px; max-width: 900px; margin: 0 auto; }
+    .ws-offer .ws-cards { grid-template-columns: repeat(3, 1fr); max-width: 1140px; }
+    .ws-card {
+      background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-md);
+      padding: 28px; display: flex; flex-direction: column; gap: 10px;
+    }
+    .ws-card h3 { font-family: 'Fraunces', Georgia, serif; font-size: 1.3rem; font-weight: 600; color: var(--brand-paper); line-height: 1.25; }
+    .ws-card p { color: var(--text-secondary); line-height: 1.65; font-size: 0.98rem; flex: 1; }
+    a.ws-card-link { text-decoration: none; transition: transform 0.2s, border-color 0.2s; }
+    a.ws-card-link:hover { transform: translateY(-2px); border-color: var(--brand-gold); }
+    .ws-card-cta { color: var(--brand-gold); font-weight: 700; font-size: 0.95rem; }
+    .ws-contact { display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; }
+    .ws-contact .btn { min-height: 50px; padding: 13px 26px; font-size: 1rem; }
+    @media (max-width: 768px) {
+      .ws-cards, .ws-offer .ws-cards { grid-template-columns: 1fr; }
+      .ws-contact .btn { flex: 1 1 auto; }
+    }
+  </style>
+</Layout>
