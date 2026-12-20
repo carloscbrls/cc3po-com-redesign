@@ -9,7 +9,7 @@
     "catalog:refresh": "node scripts/fetch-catalog.mjs"
   },
   "dependencies": {
-    "astro": "^5.7.10",
+    "astro": "^7.3.3",
     "@astrojs/sitemap": "^3.3.1"
   }
 }
